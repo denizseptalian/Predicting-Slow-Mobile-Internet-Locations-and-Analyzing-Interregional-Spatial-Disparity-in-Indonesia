@@ -27,12 +27,12 @@ A reproducible Python workflow that (1) measures how unequal mobile download spe
 The four best models differ by less than 0.004 PR-AUC, so most of the benefit comes from feature engineering (history, tile condition, neighboring tiles) rather than model complexity.
 
 <p align="center">
-  <img src="figures/tren_kecepatan.png" width="48%" alt="Download speed trend">
-  <img src="figures/ketimpangan_theil.png" width="48%" alt="Disparity indices">
+  <img src="tren_kecepatan.png" width="48%" alt="Download speed trend">
+  <img src="ketimpangan_theil.png" width="48%" alt="Disparity indices">
 </p>
 <p align="center">
-  <img src="figures/lisa_klaster.png" width="48%" alt="LISA clusters">
-  <img src="figures/kalibrasi_pr.png" width="48%" alt="Calibration and precision-recall curves">
+  <img src="lisa_klaster.png" width="48%" alt="LISA clusters">
+  <img src="kalibrasi_pr.png" width="48%" alt="Calibration and precision-recall curves">
 </p>
 
 Figure labels are in Indonesian, as produced by the notebook.
@@ -40,8 +40,8 @@ Figure labels are in Indonesian, as produced by the notebook.
 ## Repository contents
 
 ```
-notebooks/Kesenjangan_Internet_SINTA_v2.ipynb   # full analysis, run top to bottom (comments and text in Indonesian)
-figures/                                        # result figures used in this README
+Kesenjangan_Internet_SINTA_v2.ipynb   # full analysis, run top to bottom (comments and text in Indonesian)
+*.png                                 # result figures used in this README
 requirements.txt
 ```
 
@@ -52,7 +52,7 @@ The notebook covers: data download and filtering, mapping tiles to regencies/cit
 1. Open the notebook in Google Colab, or locally with Python 3.10+:
    ```bash
    pip install -r requirements.txt
-   jupyter notebook notebooks/Kesenjangan_Internet_SINTA_v2.ipynb
+   jupyter notebook Kesenjangan_Internet_SINTA_v2.ipynb
    ```
 2. Run the cells from top to bottom. The download cells fetch the Ookla and geoBoundaries data into `data/` (existing files are skipped). The `data/` and `output/` folders are not included in this repository.
 
@@ -60,7 +60,7 @@ The notebook covers: data download and filtering, mapping tiles to regencies/cit
 
 - **Ookla Open Data** (mobile network): CC BY-NC-SA 4.0, non-commercial use only, attribution required. The raw data are not copied into this repository.
 - **geoBoundaries** ADM2: open boundary data (see the geoBoundaries website for its license).
-- The figures in `figures/` are derived from Ookla data and follow the same terms.
+- The PNG figures in this repository are derived from Ookla data and follow the same terms.
 - No code license has been chosen yet; add a `LICENSE` file before making the repository public.
 
 ## Limitations
