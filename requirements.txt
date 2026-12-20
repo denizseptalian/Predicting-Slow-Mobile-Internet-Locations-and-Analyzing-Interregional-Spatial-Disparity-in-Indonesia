@@ -1,0 +1,15 @@
+numpy
+pandas
+scipy
+matplotlib
+geopandas
+scikit-learn
+statsmodels
+xgboost
+lightgbm
+optuna
+shap
+libpysal
+esda
+folium
+streamlit
