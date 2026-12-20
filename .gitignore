@@ -1,8 +1,4 @@
-data/
 output/
-*.csv
-*.csv.gz
-*.parquet
 *.zip
 .ipynb_checkpoints/
 __pycache__/
