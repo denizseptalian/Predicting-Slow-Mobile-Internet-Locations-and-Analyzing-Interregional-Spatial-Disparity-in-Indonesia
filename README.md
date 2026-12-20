@@ -27,12 +27,12 @@ A reproducible Python workflow that (1) measures how unequal mobile download spe
 The four best models differ by less than 0.004 PR-AUC, so most of the benefit comes from feature engineering (history, tile condition, neighboring tiles) rather than model complexity.
 
 <p align="center">
-  <img src="tren_kecepatan.png" width="48%" alt="Download speed trend">
-  <img src="ketimpangan_theil.png" width="48%" alt="Disparity indices">
+  <img src="figures/01_tren_kecepatan.png" width="48%" alt="Download speed trend">
+  <img src="figures/02_ketimpangan_theil.png" width="48%" alt="Disparity indices">
 </p>
 <p align="center">
-  <img src="lisa_klaster.png" width="48%" alt="LISA clusters">
-  <img src="kalibrasi_pr.png" width="48%" alt="Calibration and precision-recall curves">
+  <img src="figures/03_klaster_lisa.png" width="48%" alt="LISA clusters">
+  <img src="figures/04_kalibrasi_pr.png" width="48%" alt="Calibration and precision-recall curves">
 </p>
 
 Figure labels are in Indonesian, as produced by the notebook.
@@ -40,10 +40,13 @@ Figure labels are in Indonesian, as produced by the notebook.
 ## Repository contents
 
 ```
-Kesenjangan_Internet_SINTA_v2.ipynb   # full analysis, run top to bottom (comments and text in Indonesian)
-*.png                                 # result figures used in this README
+README.md
 requirements.txt
-derived_data/                         # derived tile, regency and model tables (CSV / CSV.GZ)
+notebooks/      analisis_kesenjangan_internet_seluler.ipynb   (full analysis, comments in Indonesian)
+data/           derived tile, regency and model tables (see data/README.md)
+figures/        result figures used in this README
+manuscript/     journal manuscript, Indonesian (Naskah_Jurnal_ID) and English (Manuscript_Journal_EN)
+presentation/   pitch deck, Indonesian (Pitch_Deck_ID) and English (Pitch_Deck_EN)
 ```
 
 The notebook covers: data download and filtering, mapping tiles to regencies/cities, quarterly aggregation, Gini and Theil indices with decomposition, beta and sigma convergence tests, Moran's I and LISA, K-Means clustering, the early-warning model (feature engineering, Optuna tuning, model comparison, ensemble, calibration, feature ablation, prediction horizon, learning curve, regression, bootstrap, SHAP), and a Streamlit dashboard.
@@ -53,15 +56,15 @@ The notebook covers: data download and filtering, mapping tiles to regencies/cit
 1. Open the notebook in Google Colab, or locally with Python 3.10+:
    ```bash
    pip install -r requirements.txt
-   jupyter notebook Kesenjangan_Internet_SINTA_v2.ipynb
+   jupyter notebook notebooks/analisis_kesenjangan_internet_seluler.ipynb
    ```
-2. Run the cells from top to bottom. The download cells fetch the Ookla and geoBoundaries data into `data/` (existing files are skipped). The `data/` and `output/` folders are not included in this repository.
+2. Run the cells from top to bottom. The download cells fetch the Ookla and geoBoundaries data into `data/` (existing files are skipped). The `data/` folder in this repository holds only the derived tables described in `data/README.md`; the raw downloads and the `output/` folder are not included.
 
 ## Data and licensing
 
-- **Ookla Open Data** (mobile network): CC BY-NC-SA 4.0, non-commercial use only, attribution required. The raw Ookla files are not copied here; the derived tables in `derived_data/` are shared under the same license (see `derived_data/README.md`).
+- **Ookla Open Data** (mobile network): CC BY-NC-SA 4.0, non-commercial use only, attribution required. The raw Ookla files are not copied here; the derived tables in `data/` are shared under the same license (see `data/README.md`).
 - **geoBoundaries** ADM2: open boundary data (see the geoBoundaries website for its license).
-- The PNG figures in this repository are derived from Ookla data and follow the same terms.
+- The PNG figures in `figures/` are derived from Ookla data and follow the same terms.
 - No code license has been chosen yet; add a `LICENSE` file before making the repository public.
 
 ## Limitations
