@@ -1,80 +1,82 @@
-# Kesenjangan dan Prediksi Internet Seluler Lambat di Indonesia
+# Slow Mobile Internet Prediction and Spatial Disparity in Indonesia
 
-Prediksi lokasi internet seluler lambat dan analisis kesenjangan spasial kecepatan unduh antarwilayah di Indonesia, memakai data Ookla Open Data (kuartal III 2023 – kuartal I 2026) dan batas wilayah geoBoundaries.
+Predicting slow mobile Internet locations and analyzing interregional spatial disparity of download speed in Indonesia, using Ookla Open Data (2023-Q3 to 2026-Q1) and geoBoundaries administrative boundaries.
 
-*English summary: a reproducible Python workflow that measures mobile download-speed disparity across Indonesian regencies/cities (Gini, Theil, beta/sigma convergence, Moran's I, LISA) and trains a tile-level early-warning model that flags map tiles likely to fall in the slowest 25% next quarter.*
+A reproducible Python workflow that (1) measures how unequal mobile download speeds are across Indonesian regencies and cities, (2) tests whether slow regions are catching up and whether they cluster on the map, and (3) trains a tile-level early-warning model that flags map tiles (about 610 m wide) likely to fall in the slowest 25% next quarter.
 
-## Pertanyaan penelitian
+## Research questions
 
-1. Apakah kenaikan kecepatan internet seluler mengurangi ketimpangan antar kabupaten/kota?
-2. Apakah wilayah yang lambat mengelompok secara geografis?
-3. Dapatkah lokasi (kotak peta ±610 m) yang akan menjadi lambat dikenali lebih awal?
+1. Does rising mobile Internet speed reduce disparity among regencies and cities?
+2. Do slow regions cluster geographically?
+3. Can locations that will become slow be identified early from information available in the current quarter?
 
-## Ringkasan hasil (notebook v2)
+## Main results (notebook v2)
 
-| Temuan | Hasil |
+| Finding | Result |
 |---|---|
-| Data | 519 poligon kabupaten/kota, 420.928 kotak peta, 11 kuartal |
-| Median kecepatan unduh wilayah | 29,9 → 45,8 Mbps (+53,3%) |
-| Selisih persentil 90 dan 10 | 18,4 → 33,5 Mbps (melebar) |
-| Porsi ketimpangan antar pulau (Theil) | 9,30% → 18,25%; sekitar 82% ketimpangan ada di dalam kelompok pulau |
-| Konvergensi beta | koefisien −0,2655 (n = 482, R² = 0,380): wilayah lambat tumbuh lebih cepat |
-| Konvergensi sigma | kemiringan −0,0089 per kuartal, p = 0,051 (belum signifikan pada 5%) |
-| Autokorelasi spasial | Moran's I = 0,376 (p = 0,001) |
-| Model peringatan dini (24 fitur) | PR-AUC LightGBM terstuning 0,549; baseline kecepatan saja 0,483; regresi logistik 0,548; Random Forest 0,551 |
-| Skenario peringatan dini (kotak belum lambat) | PR-AUC baseline 0,212 → 0,309 (LightGBM) / 0,319 (regresi logistik) |
+| Data | 519 regency/city polygons, 420,928 map tiles, 11 quarters |
+| Regional median download speed | 29.9 → 45.8 Mbps (+53.3%) |
+| Gap between 90th and 10th percentiles | 18.4 → 33.5 Mbps (widening) |
+| Between-island share of Theil inequality | 9.30% → 18.25%; about 82% of inequality lies within island groups |
+| Beta convergence | coefficient −0.2655 (n = 482, R² = 0.380): initially slow regions grew faster |
+| Sigma convergence | slope −0.0089 per quarter, p = 0.051 (not significant at 5%) |
+| Spatial autocorrelation | Moran's I = 0.376 (p = 0.001) |
+| Early-warning model (24 features) | PR-AUC: tuned LightGBM 0.549, speed-only baseline 0.483, logistic regression 0.548, Random Forest 0.551 |
+| Early-warning scenario (tiles not yet slow) | baseline PR-AUC 0.212 → 0.309 (LightGBM) / 0.319 (logistic regression) |
 
-Kesimpulan modelnya: empat model teratas berselisih kurang dari 0,004 PR-AUC, sehingga manfaat terbesar datang dari rekayasa fitur (riwayat, kondisi kotak, kotak tetangga), bukan dari kerumitan model.
+The four best models differ by less than 0.004 PR-AUC, so most of the benefit comes from feature engineering (history, tile condition, neighboring tiles) rather than model complexity.
 
 <p align="center">
-  <img src="figures/tren_kecepatan.png" width="48%" alt="Tren kecepatan unduh">
-  <img src="figures/ketimpangan_theil.png" width="48%" alt="Indeks ketimpangan">
+  <img src="figures/tren_kecepatan.png" width="48%" alt="Download speed trend">
+  <img src="figures/ketimpangan_theil.png" width="48%" alt="Disparity indices">
 </p>
 <p align="center">
-  <img src="figures/lisa_klaster.png" width="48%" alt="Klaster LISA">
-  <img src="figures/kalibrasi_pr.png" width="48%" alt="Kalibrasi dan kurva presisi-recall">
+  <img src="figures/lisa_klaster.png" width="48%" alt="LISA clusters">
+  <img src="figures/kalibrasi_pr.png" width="48%" alt="Calibration and precision-recall curves">
 </p>
 
-## Isi repositori
+Figure labels are in Indonesian, as produced by the notebook.
+
+## Repository contents
 
 ```
-notebooks/Kesenjangan_Internet_SINTA_v2.ipynb   # seluruh alur analisis, dijalankan dari atas ke bawah
-figures/                                        # grafik hasil untuk dokumentasi
+notebooks/Kesenjangan_Internet_SINTA_v2.ipynb   # full analysis, run top to bottom (comments and text in Indonesian)
+figures/                                        # result figures used in this README
 requirements.txt
 ```
 
-Isi notebook: unduh dan saring data, pemetaan kotak ke kabupaten/kota, agregasi per kuartal, indeks Gini/Theil dan dekomposisinya, uji konvergensi beta dan sigma, Moran's I dan LISA, klasterisasi K-Means, model peringatan dini (rekayasa fitur, penalaan Optuna, perbandingan model, ensemble, kalibrasi, ablasi fitur, horizon prediksi, kurva belajar, regresi, bootstrap, SHAP), dan dashboard Streamlit.
+The notebook covers: data download and filtering, mapping tiles to regencies/cities, quarterly aggregation, Gini and Theil indices with decomposition, beta and sigma convergence tests, Moran's I and LISA, K-Means clustering, the early-warning model (feature engineering, Optuna tuning, model comparison, ensemble, calibration, feature ablation, prediction horizon, learning curve, regression, bootstrap, SHAP), and a Streamlit dashboard.
 
-## Cara menjalankan
+## How to run
 
-1. Buka notebook di Google Colab, atau lokal dengan Python 3.10+:
+1. Open the notebook in Google Colab, or locally with Python 3.10+:
    ```bash
    pip install -r requirements.txt
    jupyter notebook notebooks/Kesenjangan_Internet_SINTA_v2.ipynb
    ```
-2. Jalankan sel dari atas ke bawah. Sel unduhan akan mengambil data Ookla dan geoBoundaries ke folder `data/` (file yang sudah ada dilewati). Folder `data/` dan `output/` tidak disertakan di repositori.
+2. Run the cells from top to bottom. The download cells fetch the Ookla and geoBoundaries data into `data/` (existing files are skipped). The `data/` and `output/` folders are not included in this repository.
 
-## Data dan lisensi
+## Data and licensing
 
-- **Ookla Open Data** (jaringan seluler): lisensi CC BY-NC-SA 4.0, hanya untuk penggunaan nonkomersial dan wajib mencantumkan sumber. Data mentah tidak disalin ke repositori ini.
-- **geoBoundaries** ADM2: batas wilayah terbuka (lihat lisensi di situs geoBoundaries).
-- Grafik di `figures/` diturunkan dari data Ookla sehingga mengikuti ketentuan yang sama.
-- Lisensi untuk kode belum ditetapkan; tambahkan file `LICENSE` sesuai pilihan Anda sebelum repositori dibuat publik.
+- **Ookla Open Data** (mobile network): CC BY-NC-SA 4.0, non-commercial use only, attribution required. The raw data are not copied into this repository.
+- **geoBoundaries** ADM2: open boundary data (see the geoBoundaries website for its license).
+- The figures in `figures/` are derived from Ookla data and follow the same terms.
+- No code license has been chosen yet; add a `LICENSE` file before making the repository public.
 
-## Keterbatasan
+## Limitations
 
-- Data berasal dari pengguna yang menjalankan uji kecepatan, jadi tidak mewakili seluruh penduduk dan tidak mencakup lokasi tanpa sinyal. Operator dan teknologi jaringan tidak dibedakan.
-- Poligon nonadministratif (misalnya danau dan waduk) tidak dikeluarkan, sehingga jumlah poligon (519) lebih banyak dari 514 kabupaten/kota resmi.
-- Nilai p LISA tidak dikoreksi untuk uji berganda; peta LISA bersifat eksploratif.
-- Model dan konfigurasi akhir dipilih setelah melihat kinerja pada satu kuartal uji.
-- Perkiraan lokasi lambat 2026-Q2 pada naskah berasal dari model tahap awal (13 fitur) dan belum dibandingkan dengan data aktual. Sel prediksinya tidak ada di notebook ini.
+- Data come from users who run speed tests, so they do not represent the whole population and omit locations without signal. Operators and network technologies are not distinguished.
+- Non-administrative polygons (for example lakes and reservoirs) were not removed, so the polygon count (519) exceeds the official 514 regencies and cities.
+- LISA p-values are not corrected for multiple testing; the LISA map is exploratory.
+- The final model and its configuration were selected after seeing performance on a single test quarter.
+- The 2026-Q2 slow-location forecast in the manuscript comes from the earlier 13-feature model and has not been compared with observed data. Its code is not in this notebook.
 
-## Penulis
+## Author
 
-Denisa Septalian Alhamda (NPM 2506020011), Magister Teknologi Informasi, UPN "Veteran" Jawa Timur.
+Denisa Septalian Alhamda (NPM 2506020011), Master of Information Technology, UPN "Veteran" Jawa Timur.
 
-## Cara mengutip
+## Citation
 
-Naskah sedang dipersiapkan untuk jurnal. Sebelum terbit, kutip repositori ini:
+A manuscript is in preparation. Until it is published, please cite this repository:
 
-> Alhamda, D. S. (2026). *Kesenjangan dan Prediksi Internet Seluler Lambat di Indonesia* [Kode sumber]. GitHub.
+> Alhamda, D. S. (2026). *Slow Mobile Internet Prediction and Spatial Disparity in Indonesia* [Source code]. GitHub.
