@@ -43,6 +43,7 @@ Figure labels are in Indonesian, as produced by the notebook.
 Kesenjangan_Internet_SINTA_v2.ipynb   # full analysis, run top to bottom (comments and text in Indonesian)
 *.png                                 # result figures used in this README
 requirements.txt
+derived_data/                         # derived tile, regency and model tables (CSV / CSV.GZ)
 ```
 
 The notebook covers: data download and filtering, mapping tiles to regencies/cities, quarterly aggregation, Gini and Theil indices with decomposition, beta and sigma convergence tests, Moran's I and LISA, K-Means clustering, the early-warning model (feature engineering, Optuna tuning, model comparison, ensemble, calibration, feature ablation, prediction horizon, learning curve, regression, bootstrap, SHAP), and a Streamlit dashboard.
@@ -58,7 +59,7 @@ The notebook covers: data download and filtering, mapping tiles to regencies/cit
 
 ## Data and licensing
 
-- **Ookla Open Data** (mobile network): CC BY-NC-SA 4.0, non-commercial use only, attribution required. The raw data are not copied into this repository.
+- **Ookla Open Data** (mobile network): CC BY-NC-SA 4.0, non-commercial use only, attribution required. The raw Ookla files are not copied here; the derived tables in `derived_data/` are shared under the same license (see `derived_data/README.md`).
 - **geoBoundaries** ADM2: open boundary data (see the geoBoundaries website for its license).
 - The PNG figures in this repository are derived from Ookla data and follow the same terms.
 - No code license has been chosen yet; add a `LICENSE` file before making the repository public.
